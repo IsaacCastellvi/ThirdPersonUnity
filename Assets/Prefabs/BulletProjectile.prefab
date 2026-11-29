@@ -5085,6 +5085,7 @@ MonoBehaviour:
   collisionForceMultiplier: 1
   radius: 0.1
   rb: {fileID: 0}
+  BulletHole: {fileID: 802939741174777362, guid: 5711a24ec9f4fed488a8630eae21dde6, type: 3}
 --- !u!96 &586061949077524176
 TrailRenderer:
   serializedVersion: 4

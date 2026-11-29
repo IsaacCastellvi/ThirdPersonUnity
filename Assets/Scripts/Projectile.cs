@@ -22,6 +22,7 @@ public class Projectile : MonoBehaviour
 
     #endregion
 
+    [SerializeField] private GameObject BulletHole;
 
 
     Vector3 lastPos;
@@ -70,11 +71,17 @@ public class Projectile : MonoBehaviour
 
     void Hitted(RaycastHit hit)
     {
+
         if (hit.rigidbody)
         {
             hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
         }
         Release();
+
+        Vector3 spawnPosition = hit.point + hit.normal * 0.0001f;
+        Quaternion spawnRotation = Quaternion.LookRotation(hit.normal);
+        Instantiate(BulletHole, spawnPosition, spawnRotation);
+
     }
 
 
