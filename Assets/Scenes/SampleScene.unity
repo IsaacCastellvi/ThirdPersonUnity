@@ -13771,6 +13771,7 @@ MonoBehaviour:
   collisionForceMultiplier: 2
   radius: 0.1
   rb: {fileID: 0}
+  BulletHole: {fileID: 0}
 --- !u!54 &1443730321
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -17245,7 +17246,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   firePoint: {fileID: 545399007}
-  bullet: {fileID: 3810806582412894877, guid: 257a5f3f12dfce4478c4a8f4b960e1d2, type: 3}
+  bullet: {fileID: 851163691700474606, guid: 9684b3e1904a889e48451c59e6791d92, type: 3}
   positionRecover: 15
   rotationRecover: 20
   knockbackPosition: {x: 0.01, y: 0.1, z: -0.2}

@@ -43,10 +43,9 @@ public class ThirdPersonCamera : MonoBehaviour
         pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
         Quaternion orbitRotation = Quaternion.Euler(pitch, yaw, 0f);
 
-        // Point the camera orbits around (roughly the player's head/shoulders)
         Vector3 pivot = LookingAt.position + Vector3.up * pivotHeight;
 
-        // Ideal direction from the pivot to the camera, following the orbit rotation
+        // direction in orbit
         Vector3 direction = (orbitRotation * offset).normalized;
 
         if (Physics.SphereCast(pivot, collisionRadius, direction, out RaycastHit hit, maxDistance))
