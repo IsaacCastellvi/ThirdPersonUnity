@@ -36,6 +36,9 @@ public class CharacterAnimator : MonoBehaviour
         anim.SetFloat("Rotation", cm.velocityAngular * rotationScale);
         anim.SetBool("Grounded", gd.grounded);
 
+        //Debug.Log(cm.velocity.ToString() + "dasdas");
+        //Debug.Log(cm.velocity.normalized.ToString() + "normalized");
+
         FixLookat();
 
         gunPivot.LookAt(lookat);
@@ -56,5 +59,27 @@ public class CharacterAnimator : MonoBehaviour
             forwardLookAt = Quaternion.AngleAxis(angle > 0 ? -maxAngle : maxAngle, axis) * transform.forward;
             lookat = cameraLookAt.transform.position + forwardLookAt * distance;
         }
+    }
+    // gunpivot,gunrigthhand,gunlefthand
+    private void OnAnimatorIK(int layerIndex) {
+        
+        //head
+        anim.SetLookAtWeight(lookAtSpeed,0.3f,1f,1f,lookAtMaxAngle);
+        anim.SetLookAtPosition(gunPivot.position);
+
+        //rigth hand
+
+        anim.SetIKPositionWeight(AvatarIKGoal.RightHand, 1f);
+        anim.SetIKRotationWeight(AvatarIKGoal.RightHand, 1f);
+        anim.SetIKPosition(AvatarIKGoal.RightHand, gunRightHand.position);
+        anim.SetIKRotation(AvatarIKGoal.RightHand, gunRightHand.rotation);
+
+        //left hand
+        anim.SetIKPositionWeight(AvatarIKGoal.LeftHand, 1f);
+        anim.SetIKRotationWeight(AvatarIKGoal.LeftHand, 1f);
+        anim.SetIKPosition(AvatarIKGoal.LeftHand, gunLeftHand.position);
+        anim.SetIKRotation(AvatarIKGoal.LeftHand, gunLeftHand.rotation);
+
+
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Rigidbody))]
@@ -13,21 +14,49 @@ public class Projectile : MonoBehaviour
     [HideInInspector]
     public Rigidbody rb;
 
+    #region pooling
+    private ObjectPool<Projectile> OwnerPool;
+    public void SetPool(ObjectPool<Projectile> op) => OwnerPool = op;
+    private float releaseTime;
+    private bool released = true;
+
+    #endregion
+
+
+
     Vector3 lastPos;
-    void Start()
+
+    /// <summary>
+    /// Awake is called when the script instance is being loaded.
+    /// </summary> 
+    private void Awake() => rb = GetComponent<Rigidbody>();
+    public void Launch(Vector3 position, Quaternion rotation)
     {
-        rb = GetComponent<Rigidbody>();
+        transform.SetPositionAndRotation(position, rotation);
+
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
         rb.AddRelativeForce(new Vector3(Random.Range(forceMin.x, forceMax.x), Random.Range(forceMin.y, forceMax.y), Random.Range(forceMin.z, forceMax.z)));
-        Destroy(gameObject, disappearTime);
         lastPos = transform.position;
-        transform.parent = null;
+
+
+
+        lastPos = transform.position;
+        releaseTime = Time.time + disappearTime;
+        released = false;
     }
 
     private void FixedUpdate()
     {
+        if (released) return;
+        if (Time.time >= releaseTime)
+        {
+            Release();
+            return;
+        }
         Vector3 dir = transform.position - lastPos;
 
-        Debug.DrawRay(lastPos, dir, Color.blue, disappearTime);
+        //Debug.DrawRay(lastPos, dir, Color.blue, disappearTime);
 
         RaycastHit hit;
 
@@ -45,6 +74,14 @@ public class Projectile : MonoBehaviour
         {
             hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
         }
-        Destroy(gameObject);
+        Release();
+    }
+
+
+    private void Release()
+    {
+        if (released) return; 
+        released = true;
+        OwnerPool.Release(this);
     }
 }
