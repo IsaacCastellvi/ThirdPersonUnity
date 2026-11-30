@@ -27,7 +27,7 @@ public class GenericGun : MonoBehaviour
     public Vector3 knockbackRotation;
     Vector3 originalPosition;
     Quaternion originalRotation;
-    public int ProjectilePoolingSize = 10;
+    public int ProjectilePoolingSize = 30;
     private InputSystem_Actions input;
 
     //Pooling: https://docs.unity.com/en-us/engine/6000.6/manual/analysis/performance-memory/managed-memory/optimizing-code-managed-memory/reusable-code
